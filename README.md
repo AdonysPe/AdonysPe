@@ -4,7 +4,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3200&pause=900&color=00F7FF&center=true&vCenter=true&width=640&lines=I+build+SaaS+products+with+Next.js%2C+TypeScript+%26+PostgreSQL;Multi-tenant+apps%2C+auth+%26+transactional+email;Motion+lover%3A+GSAP%2C+Framer+Motion+%26+Three.js" alt="typing intro" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3200&pause=900&color=00F7FF&center=true&vCenter=true&width=640&lines=I+build+SaaS+products+with+Next.js%2C+TypeScript+%26+PostgreSQL;Multi-tenant+apps%2C+auth+%26+transactional+;Motion+lover%3A+GSAP%2C+Framer+Motion+%26+Three.js" alt="typing intro" />
 
 [![Portfolio](https://img.shields.io/badge/portfolio-visit_%E2%86%92-007a80?style=flat&labelColor=1a1a2e)](https://portfolio-nu-seven-62.vercel.app/)
 <img src="https://img.shields.io/badge/status-open_to_work-2ea44f?style=flat&labelColor=1a1a2e" alt="open to work" />
