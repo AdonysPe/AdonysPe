@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="152" viewBox="0 0 420 152" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="419" height="151" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="32" fill="#e6edf3" font-size="15" font-weight="600">Most used languages</text>
+<clipPath id="bar"><rect x="20" y="46" width="380" height="10" rx="5"/></clipPath><g clip-path="url(#bar)"><rect x="20" y="46" width="289.45233413986927" height="10" fill="#3178c6"/><rect x="309.45233413986927" y="46" width="33.66107268245158" height="10" fill="#f1e05a"/><rect x="343.1134068223208" y="46" width="27.992856100113993" height="10" fill="#663399"/><rect x="371.10626292243484" y="46" width="14.265260250202152" height="10" fill="#dea584"/><rect x="385.371523172637" y="46" width="3.8988340948316473" height="10" fill="#336790"/><rect x="389.2703572674687" y="46" width="3.7062883919909635" height="10" fill="#e34c26"/></g><circle cx="25" cy="80" r="5" fill="#3178c6"/>
+<text x="36" y="84" fill="#c9d1d9" font-size="12">TypeScript <tspan fill="#9198a1">76.2%</tspan></text><circle cx="215" cy="80" r="5" fill="#f1e05a"/>
+<text x="226" y="84" fill="#c9d1d9" font-size="12">JavaScript <tspan fill="#9198a1">8.9%</tspan></text><circle cx="25" cy="104" r="5" fill="#663399"/>
+<text x="36" y="108" fill="#c9d1d9" font-size="12">CSS <tspan fill="#9198a1">7.4%</tspan></text><circle cx="215" cy="104" r="5" fill="#dea584"/>
+<text x="226" y="108" fill="#c9d1d9" font-size="12">Rust <tspan fill="#9198a1">3.8%</tspan></text><circle cx="25" cy="128" r="5" fill="#336790"/>
+<text x="36" y="132" fill="#c9d1d9" font-size="12">PLpgSQL <tspan fill="#9198a1">1.0%</tspan></text><circle cx="215" cy="128" r="5" fill="#e34c26"/>
+<text x="226" y="132" fill="#c9d1d9" font-size="12">HTML <tspan fill="#9198a1">1.0%</tspan></text></svg>
