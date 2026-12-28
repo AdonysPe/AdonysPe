@@ -130,3 +130,12 @@ test('no text is cut off at the bottom of its card', () => {
     }
   }
 });
+
+test('stays compact on the page', () => {
+  for (const [img] of readme.matchAll(/<img[^>]*>/g)) assert.match(img, /width="480"|height="36"/, `too big: ${img}`);
+  for (const [name, svg] of Object.entries(render())) {
+    const sizes = [...svg.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1]));
+    assert.ok(Math.max(...sizes) <= 120, `${name}: ${Math.max(...sizes)}px type`);
+    assert.ok(Math.min(...sizes) >= 12, `${name}: ${Math.min(...sizes)}px is too small to read`);
+  }
+});
