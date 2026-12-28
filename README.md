@@ -11,7 +11,7 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/phrases-dark.svg"><img src="assets/phrases-light.svg" alt="I build SaaS products with Next.js, TypeScript &amp; PostgreSQL. Multi-tenant apps, auth &amp; transactional email. Motion lover: GSAP, Framer Motion &amp; Three.js" width="400"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" alt="About me. Building Korte, a booking &amp; scheduling SaaS for barbershops on multi-tenant PostgreSQL. Full-stack TypeScript: App Router, server actions, Prisma / Drizzle, auth and transactional email. I care about motion: GSAP, Framer Motion, Three.js scenes and Remotion videos. Background in Java &amp; Android; now shipping web products end to end on Vercel." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" alt="About me. Hi, I’m Adonys, a developer from Lima. Dark sunglasses, clear code. I’m building FoodFlow so restaurants stop losing orders between WhatsApp and the kitchen. My one rule: if your team needs a manual to use it, I haven’t finished it yet. I came to the web from Java &amp; Android, and I stayed for the animations." width="400"></picture>
 </p>
 
 <p align="center">

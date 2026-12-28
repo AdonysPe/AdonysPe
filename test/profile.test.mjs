@@ -35,10 +35,10 @@ test('keeps every phrase', () => {
     'I build SaaS products with Next.js, TypeScript & PostgreSQL',
     'Multi-tenant apps, auth & transactional email',
     'Motion lover: GSAP, Framer Motion & Three.js',
-    'Building Korte, a booking & scheduling SaaS for barbershops on multi-tenant PostgreSQL.',
-    'Full-stack TypeScript: App Router, server actions, Prisma / Drizzle, auth and transactional email.',
-    'I care about motion: GSAP, Framer Motion, Three.js scenes and Remotion videos.',
-    'Background in Java & Android; now shipping web products end to end on Vercel.',
+    'Hi, I’m Adonys, a developer from Lima. Dark sunglasses, clear code.',
+    'I’m building FoodFlow so restaurants stop losing orders between WhatsApp and the kitchen.',
+    'My one rule: if your team needs a manual to use it, I haven’t finished it yet.',
+    'I came to the web from Java & Android, and I stayed for the animations.',
   ]) assert.ok(plain.includes(phrase), `missing: ${phrase}`);
 });
 
