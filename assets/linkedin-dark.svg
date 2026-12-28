@@ -4,7 +4,7 @@
 svg{--dim:0.55}
 text{font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-anchor:middle}
 .light{animation:light 11s cubic-bezier(.45,.05,.35,1) infinite backwards}
-@keyframes light{0%{transform:none}48%,100%{transform:translateX(730px)}}
+@keyframes light{0%{transform:none}48%,100%{transform:translateX(330px)}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>

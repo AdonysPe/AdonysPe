@@ -51,8 +51,8 @@ test('presents FoodFlow first among the projects', () => {
 
 test('keeps every link clickable', () => {
   for (const url of [
-    'https://portfolio-nu-seven-62.vercel.app/',
-    'https://linkedin.com/in/adonys-pereda',
+    'https://adonys.es/',
+    'https://www.linkedin.com/in/adonys-pereda-b01525226/',
     'https://instagram.com/imadonosky_',
     'https://github.com/AdonysPe/FoodFlow',
     'https://github.com/AdonysPe/Homie',
@@ -131,11 +131,28 @@ test('no text is cut off at the bottom of its card', () => {
   }
 });
 
-test('stays compact on the page', () => {
-  for (const [img] of readme.matchAll(/<img[^>]*>/g)) assert.match(img, /width="480"|height="36"/, `too big: ${img}`);
+test('fits in about a screen and a half', () => {
+  const COLUMN = 830; // the README column of a GitHub profile on a desktop window
+  const cards = render();
+  let page = 0;
+  for (const [, row] of readme.matchAll(/<p align="center">([\s\S]*?)<\/p>/g)) {
+    const shown = [...row.matchAll(/<img src="([^"]+)"[^>]*?(width|height)="(\d+)"/g)].map(([, src, side, value]) => {
+      const file = src.split('/').pop();
+      const [, width, height] = cards[file].match(/<svg[^>]* width="(\d+)" height="(\d+)"/).map(Number);
+      assert.equal(Number(value), side === 'width' ? width : height, `${file}: resized on the page, so its type is not the size we drew`);
+      return { width, height };
+    });
+    const across = shown.reduce((sum, c) => sum + c.width + 5, 0);
+    assert.ok(across <= COLUMN, `a row is ${across}px wide and would wrap`);
+    page += Math.max(...shown.map((c) => c.height)) + 16;
+  }
+  assert.ok(page <= 1250, `${page}px tall`);
+  assert.doesNotMatch(readme, /<br>/, 'blank lines only add scroll');
+});
+
+test('small type stays readable', () => {
   for (const [name, svg] of Object.entries(render())) {
-    const sizes = [...svg.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1]));
-    assert.ok(Math.max(...sizes) <= 120, `${name}: ${Math.max(...sizes)}px type`);
-    assert.ok(Math.min(...sizes) >= 12, `${name}: ${Math.min(...sizes)}px is too small to read`);
+    const smallest = Math.min(...[...svg.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1])));
+    assert.ok(smallest >= 12, `${name}: ${smallest}px`);
   }
 });

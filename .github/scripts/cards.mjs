@@ -6,8 +6,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { QUOTES } from './quotes.mjs';
 
-const W = 480; // shown at this width on GitHub, so sizes below are real pixels
-const MID = W / 2;
+// Widths on the page, so the sizes below are real pixels. GitHub's column is about 830px: two
+// HALF cards or three THIRD cards share a row there, and wrap into one column on a phone.
+const FULL = 480;
+const HALF = 400;
+const THIRD = 264;
+const PAIR_HEIGHT = 322; // stack and year sit side by side
 
 const THEMES = {
   dark: { ink: '#f5f5f7', sub: '#a1a1a6', lit: '#ffffff', link: '#4aa3ff', dim: 0.55 },
@@ -26,20 +30,20 @@ function text(x, y, size, weight, fill, content, extra = '') {
   return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" letter-spacing="${spacing.toFixed(2)}" fill="${fill}" ${extra}>${content}</text>`;
 }
 
-const lines = (y, size, leading, weight, fill, rows) =>
-  rows.map((row, i) => text(MID, y + i * leading, size, weight, fill, esc(row))).join('');
+const lines = (x, y, size, leading, weight, fill, rows) =>
+  rows.map((row, i) => text(x, y + i * leading, size, weight, fill, esc(row))).join('');
 
 // Titanium letters with a band of light crossing them. The band rests off-canvas.
 let maskId = 0;
-function lit(height, delay, content, cycle = 11) {
+function lit(width, height, delay, content, cycle = 11) {
   const id = `m${maskId++}`;
-  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${height}">
-<rect width="${W}" height="${height}" fill="#fff" fill-opacity="var(--dim)"/>
+  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+<rect width="${width}" height="${height}" fill="#fff" fill-opacity="var(--dim)"/>
 <rect class="light" x="-250" width="250" height="${height}" fill="url(#band)" style="animation-duration:${cycle}s;animation-delay:${delay}s"/></mask>
 <g mask="url(#${id})">${content}</g>`;
 }
 
-function card(name, theme, height, body, { css = '', label, width = W } = {}) {
+function card(name, theme, height, body, { css = '', label, width = FULL } = {}) {
   const t = THEMES[theme];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">
 <style>
@@ -47,7 +51,7 @@ function card(name, theme, height, body, { css = '', label, width = W } = {}) {
 svg{--dim:${t.dim}}
 text{font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-anchor:middle}
 .light{animation:light 11s cubic-bezier(.45,.05,.35,1) infinite backwards}
-@keyframes light{0%{transform:none}48%,100%{transform:translateX(${W + 250}px)}}
+@keyframes light{0%{transform:none}48%,100%{transform:translateX(${width + 250}px)}}
 ${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -62,10 +66,9 @@ ${body}
 function name(theme) {
   const t = THEMES[theme];
   // Letters thin out as the light reaches them, so the finest strokes are also the brightest.
-  const wave = (word) => [...word].map((c, i) => `<tspan style="animation-delay:${(0.5 + 0.3 * i).toFixed(1)}s">${c}</tspan>`).join('');
-  const big = (y, word) => text(MID, y, 104, 750, t.lit, wave(word), 'class="wave"');
-  return card('name', theme, 228, `<g class="focus">${lit(228, 1, big(82, 'Adonys') + big(176, 'Pereda'), 9)}</g>
-<g class="rise">${text(MID, 216, 18, 600, t.ink, 'Full-stack Software Developer')}</g>`, {
+  const wave = [...'Adonys Pereda'].map((c, i) => (c === ' ' ? c : `<tspan style="animation-delay:${(0.1 + 0.22 * i).toFixed(2)}s">${c}</tspan>`)).join('');
+  return card('name', theme, 104, `<g class="focus">${lit(FULL, 104, 1, text(FULL / 2, 60, 68, 750, t.lit, wave, 'class="wave"'), 9)}</g>
+<g class="rise">${text(FULL / 2, 95, 17, 600, t.ink, 'Full-stack Software Developer')}</g>`, {
     label: 'Adonys Pereda, Full-stack Software Developer',
     css: `.wave tspan{animation:weight 9s cubic-bezier(.45,0,.3,1) infinite backwards}
 @keyframes weight{0%,3%,38%,100%{font-weight:750}20%{font-weight:130}}
@@ -95,13 +98,14 @@ const PHRASES = [
 ];
 
 function phrases(theme) {
-  let y = 34;
+  let y = 26;
   const body = PHRASES.map((rows, i) => {
-    const block = `<g class="phrase" style="animation-delay:${[0, -10, -5][i]}s">${lines(y, 30, 34, 600, THEMES[theme].ink, rows)}</g>`;
-    y += rows.length * 34 + 22;
+    const block = `<g class="phrase" style="animation-delay:${[0, -10, -5][i]}s">${lines(HALF / 2, y, 26, 30, 600, THEMES[theme].ink, rows)}</g>`;
+    y += rows.length * 30 + 14;
     return block;
   }).join('');
-  return card('phrases', theme, 294, body, {
+  return card('phrases', theme, 242, body, {
+    width: HALF,
     label: PHRASES.map((rows) => rows.join(' ')).join('. '),
     css: `.phrase{transform-box:fill-box;transform-origin:center;animation:phrase 15s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes phrase{0%,30%{opacity:1;transform:none}37%,93%{opacity:.5;transform:scale(.88)}100%{opacity:1;transform:none}}`,
@@ -117,8 +121,9 @@ const ABOUT = [
 
 function about(theme) {
   const t = THEMES[theme];
-  const body = ABOUT.map((rows, i) => lines(48 + i * 64, 16, 24, 500, t.ink, rows)).join('');
-  return card('about', theme, 274, text(MID, 14, 14, 600, t.sub, 'About me') + body, {
+  const body = ABOUT.map((rows, i) => lines(HALF / 2, 44 + i * 55, 15, 21, 500, t.ink, rows)).join('');
+  return card('about', theme, 242, text(HALF / 2, 14, 13, 600, t.sub, 'About me') + body, {
+    width: HALF,
     label: `About me. ${ABOUT.map((rows) => rows.join(' ')).join(' ')}`,
   });
 }
@@ -132,24 +137,23 @@ const STACK = [
 
 function stack(theme) {
   const t = THEMES[theme];
-  const groupHeight = (rows) => 46 + rows.length * 28;
-  const height = 38 + STACK.reduce((sum, [, ...rows]) => sum + groupHeight(rows), 0);
-  let y = 76;
+  let y = 58;
   const groups = STACK.map(([title, ...rows], i) => {
-    const head = text(MID, y, 13, 500, t.sub, esc(title));
-    const names = rows.map((row, r) => text(MID, y + 26 + r * 28, 20, 600, t.lit,
-      row.map((tool, k) => `<tspan${k ? ' dx="16"' : ''}>${esc(tool)}</tspan>`).join('')));
-    y += groupHeight(rows);
-    return head + lit(height, 1.5 + i * 0.6, names.join(''));
+    const head = text(HALF / 2, y, 12, 500, t.sub, esc(title));
+    const names = rows.map((row, r) => text(HALF / 2, y + 20 + r * 22, 17, 600, t.lit,
+      row.map((tool, k) => `<tspan${k ? ' dx="12"' : ''}>${esc(tool)}</tspan>`).join('')));
+    y += 28 + rows.length * 22;
+    return head + lit(HALF, PAIR_HEIGHT, 1.5 + i * 0.6, names.join(''));
   });
-  return card('stack', theme, height, text(MID, 34, 36, 700, t.ink, 'Tech stack') + groups.join(''), {
+  return card('stack', theme, PAIR_HEIGHT, text(HALF / 2, 28, 28, 700, t.ink, 'Tech stack') + groups.join(''), {
+    width: HALF,
     label: `Tech stack. ${STACK.map(([title, ...rows]) => `${title}: ${rows.flat().join(', ')}`).join('. ')}`,
   });
 }
 
 const PROJECTS = {
   foodflow: { title: 'FoodFlow', about: ['Landing page for a restaurant-management', 'SaaS, bilingual ES/EN.'], tags: 'Next.js, Tailwind v4, Framer Motion, i18n · public' },
-  korte: { title: 'Korte', about: ['Booking & scheduling SaaS for barbershops. Multi-tenant', 'PostgreSQL, auth, email reminders and analytics.'], tags: 'Next.js, Prisma, PostgreSQL, GSAP · private' },
+  korte: { title: 'Korte', about: ['Booking & scheduling SaaS for', 'barbershops. Multi-tenant PostgreSQL,', 'auth, email reminders and analytics.'], tags: 'Next.js, Prisma, PostgreSQL, GSAP · private' },
   homie: { title: 'Homie', about: ['Landing + web app to publish a pet', 'for adoption, with 3D and video.'], tags: 'Next.js 16, React 19, R3F, Remotion · public' },
   inmoleads: { title: 'InmoLeads', about: [], tags: 'Next.js, SQLite, Framer Motion · private' },
 };
@@ -159,44 +163,49 @@ function project(key, theme, delay) {
   const p = PROJECTS[key];
   const label = [p.title, p.about.join(' '), p.tags].filter(Boolean).join('. ');
   if (key === 'foodflow') {
-    return card('projects', theme, 178, text(MID, 14, 14, 600, t.sub, 'Featured projects')
-      + lit(178, delay, text(MID, 86, 72, 700, t.lit, p.title))
-      + lines(118, 18, 25, 600, t.ink, p.about)
-      + text(MID, 168, 13, 400, t.sub, p.tags), { label: `Featured projects. ${label}` });
+    const x = FULL / 2;
+    return card('projects', theme, 144, text(x, 14, 13, 600, t.sub, 'Featured projects')
+      + lit(FULL, 144, delay, text(x, 68, 58, 700, t.lit, p.title))
+      + lines(x, 94, 16, 21, 600, t.ink, p.about)
+      + text(x, 138, 13, 400, t.sub, p.tags), { label: `Featured projects. ${label}` });
   }
-  const end = 60 + p.about.length * 22;
-  return card('projects', theme, end + 10, lit(end, delay, text(MID, 34, 36, 700, t.lit, p.title))
-    + lines(60, 15, 22, 400, t.ink, p.about)
-    + text(MID, end, 13, 400, t.sub, p.tags), { label });
+  const x = THIRD / 2;
+  return card('projects', theme, 114, lit(THIRD, 114, delay, text(x, 28, 30, 700, t.lit, p.title))
+    + lines(x, 50, 13, 18, 400, t.ink, p.about)
+    + text(x, 52 + p.about.length * 18, 12, 400, t.sub, p.tags), { label, width: THIRD });
 }
 
 const shortDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 function yearCard(theme, stats) {
   const t = THEMES[theme];
+  const x = HALF / 2;
   const total = String(stats.total);
-  const size = Math.min(120, Math.round(640 / total.length));
-  const top = 32 + Math.round(size * 0.73);
+  const size = Math.min(112, Math.round(600 / total.length));
   const peak = Math.max(...stats.days.map((d) => d.count));
-  const base = top + 150;
-  const step = 420 / Math.max(1, stats.days.length);
+  const base = 256;
+  const step = 360 / Math.max(1, stats.days.length);
   const bars = stats.days
-    .map((d, i) => `M${(30 + step * (i + 0.5)).toFixed(1)} ${base}V${(base - (d.count / Math.max(4, peak)) * 68).toFixed(1)}`)
+    .map((d, i) => `M${(20 + step * (i + 0.5)).toFixed(1)} ${base}V${(base - (d.count / Math.max(4, peak)) * 70).toFixed(1)}`)
     .join('');
-  const langs = stats.languages.slice(0, 4)
+  const top = stats.languages.slice(0, 4);
+  // Long language names shrink the row instead of running off the card.
+  const langSize = Math.min(13, 660 / top.map((l) => `${l.name} ${l.share.toFixed(1)}%`).join('').length).toFixed(1);
+  const langs = top
     .map((l, i) => `<tspan fill="${i ? t.sub : t.ink}"${i ? ' dx="10"' : ''}>${esc(l.name)} ${l.share.toFixed(1)}%</tspan>`)
     .join('');
   const label = `${stats.year} in code: ${total} contributions, ${stats.commits} commits, ${stats.longest} days longest streak`;
-  return card('year', theme, base + 66, text(MID, 14, 14, 600, t.sub, `${stats.year} in code`)
-    + lit(top + 10, 2, text(MID, top, size, 700, t.lit, total))
-    + text(MID, top + 32, 18, 600, t.ink, `contributions in ${stats.year}`)
-    + text(MID, top + 56, 14, 400, t.sub, `${stats.commits} commits, ${stats.longest} days longest streak`)
+  return card('year', theme, PAIR_HEIGHT, text(x, 14, 13, 600, t.sub, `${stats.year} in code`)
+    + lit(HALF, 122, 2, text(x, 108, size, 700, t.lit, total))
+    + text(x, 138, 17, 600, t.ink, `contributions in ${stats.year}`)
+    + text(x, 160, 13, 400, t.sub, `${stats.commits} commits, ${stats.longest} days longest streak`)
     + `<path class="bars" d="${bars}" fill="none" stroke="${t.ink}" stroke-width="5" stroke-linecap="round"/>`
-    + text(30, base + 24, 12, 400, t.sub, shortDate(stats.days[0].date), 'style="text-anchor:start"')
-    + text(MID, base + 24, 12, 400, t.sub, `Last ${stats.days.length} days, peak ${peak} / day`)
-    + text(450, base + 24, 12, 400, t.sub, shortDate(stats.days.at(-1).date), 'style="text-anchor:end"')
-    + text(MID, base + 56, 14, 600, t.ink, langs), {
+    + text(20, base + 22, 12, 400, t.sub, shortDate(stats.days[0].date), 'style="text-anchor:start"')
+    + text(x, base + 22, 12, 400, t.sub, `Last ${stats.days.length} days, peak ${peak} / day`)
+    + text(HALF - 20, base + 22, 12, 400, t.sub, shortDate(stats.days.at(-1).date), 'style="text-anchor:end"')
+    + text(x, 310, langSize, 600, t.ink, langs), {
     label,
+    width: HALF,
     css: `.bars{animation:bars 11s 1s cubic-bezier(.3,.1,.2,1) infinite backwards}
 @keyframes bars{0%{clip-path:inset(-5px 100% -5px -5px)}30%,100%{clip-path:inset(-5px)}}`,
   });
@@ -218,11 +227,11 @@ function quote(theme, seed) {
   const cycle = chosen.length * 9;
   const share = 100 / chosen.length;
   const body = chosen.map(({ rows, author }, i) => {
-    const y = 88 - rows.length * 17;
+    const y = 68 - rows.length * 14.5;
     const quoted = rows.map((r, k) => (k ? '' : '\u201c') + r + (k === rows.length - 1 ? '\u201d' : ''));
-    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${i * 9}s"${i ? ' opacity="0"' : ''}>${lines(y, 28, 34, 700, t.ink, quoted)}${text(MID, y + rows.length * 34 - 4, 14, 400, t.sub, esc(author))}</g>`;
+    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${i * 9}s"${i ? ' opacity="0"' : ''}>${lines(FULL / 2, y, 24, 29, 700, t.ink, quoted)}${text(FULL / 2, y + rows.length * 29 - 4, 13, 400, t.sub, esc(author))}</g>`;
   }).join('');
-  return card('quote', theme, 150, body, {
+  return card('quote', theme, 114, body, {
     label: chosen.map((q) => `${q.rows.join(' ')} ${q.author}`).join('. '),
     css: `.quote{animation:quote ${cycle}s cubic-bezier(.3,0,.2,1) infinite backwards}
 @keyframes quote{0%{opacity:0;transform:translateY(12px)}${(share * 0.09).toFixed(2)}%,${(share * 0.9).toFixed(2)}%{opacity:1;transform:none}${share}%,100%{opacity:0;transform:translateY(-12px)}}`,
