@@ -152,7 +152,7 @@ function stack(theme) {
 }
 
 const PROJECTS = {
-  foodflow: { title: 'FoodFlow', about: ['Landing page for a restaurant-management', 'SaaS, bilingual ES/EN.'], tags: 'Next.js, Tailwind v4, Framer Motion, i18n · public' },
+  foodflow: { title: 'FoodFlow', about: ['Landing page for a restaurant-management', 'SaaS, bilingual ES/EN.'], tags: 'Next.js, Tailwind v4, Framer Motion, i18n · live' },
   korte: { title: 'Korte', about: ['Booking & scheduling SaaS for', 'barbershops. Multi-tenant PostgreSQL,', 'auth, email reminders and analytics.'], tags: 'Next.js, Prisma, PostgreSQL, GSAP · private' },
   homie: { title: 'Homie', about: ['Landing + web app to publish a pet', 'for adoption, with 3D and video.'], tags: 'Next.js 16, React 19, R3F, Remotion · public' },
   inmoleads: { title: 'InmoLeads', about: [], tags: 'Next.js, SQLite, Framer Motion · private' },

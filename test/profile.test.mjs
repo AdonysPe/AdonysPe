@@ -54,9 +54,15 @@ test('keeps every link clickable', () => {
     'https://adonys.es/',
     'https://www.linkedin.com/in/adonys-pereda-b01525226/',
     'https://instagram.com/imadonosky_',
-    'https://github.com/AdonysPe/FoodFlow',
+    'https://foodflow.site/',
     'https://github.com/AdonysPe/Homie',
   ]) assert.ok(readme.includes(`href="${url}"`) || readme.includes(`](${url})`), `missing: ${url}`);
+});
+
+test('sends FoodFlow visitors to the live site, not to its private repo', () => {
+  assert.doesNotMatch(readme, /github\.com\/AdonysPe\/FoodFlow/);
+  assert.match(plain, /FoodFlow, live\./);
+  for (const theme of ['dark', 'light']) assert.match(render()[`foodflow-${theme}.svg`], /i18n · live</);
 });
 
 test('ships no placeholder text', () => {

@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/AdonysPe/FoodFlow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/foodflow-dark.svg"><img src="assets/foodflow-light.svg" alt="Featured projects. FoodFlow, public. Landing page for a restaurant-management SaaS, bilingual ES/EN. Next.js, Tailwind v4, Framer Motion, i18n" width="480"></picture></a>
+<a href="https://foodflow.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/foodflow-dark.svg"><img src="assets/foodflow-light.svg" alt="Featured projects. FoodFlow, live. Landing page for a restaurant-management SaaS, bilingual ES/EN. Next.js, Tailwind v4, Framer Motion, i18n" width="480"></picture></a>
 </p>
 
 <p align="center">
