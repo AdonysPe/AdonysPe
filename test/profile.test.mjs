@@ -1,0 +1,123 @@
+// Acceptance tests for the "Titanio + Peso" profile README. Run with: node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const readme = readFileSync(new URL('README.md', root), 'utf8');
+
+// What a reader (or a screen reader) gets: alt texts and prose, without markup.
+const plain = readme
+  .replace(/<img[^>]*?alt="([^"]*)"[^>]*>/g, ' $1 ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/\*\*/g, '')
+  .replace(/\s+/g, ' ');
+
+const images = [...readme.matchAll(/(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]);
+
+// Every SVG the README shows comes from this pure function, so no test needs the network.
+const { renderCards } = await import('../.github/scripts/cards.mjs').catch(() => ({}));
+const stats = {
+  year: 2026, total: 688, commits: 670, longest: 41,
+  days: Array.from({ length: 31 }, (_, i) => ({ date: `2026-12-${String(i + 1).padStart(2, '0')}`, count: i % 9 })),
+  languages: [{ name: 'TypeScript', share: 76.2 }, { name: 'JavaScript', share: 8.8 }],
+};
+const render = (over = {}, seed = 1) => {
+  assert.ok(renderCards, '.github/scripts/cards.mjs does not export renderCards yet');
+  return renderCards({ stats: { ...stats, ...over }, seed });
+};
+
+test('keeps every phrase', () => {
+  for (const phrase of [
+    'Full-stack Software Developer',
+    'I build SaaS products with Next.js, TypeScript & PostgreSQL',
+    'Multi-tenant apps, auth & transactional email',
+    'Motion lover: GSAP, Framer Motion & Three.js',
+    'Building Korte, a booking & scheduling SaaS for barbershops on multi-tenant PostgreSQL.',
+    'Full-stack TypeScript: App Router, server actions, Prisma / Drizzle, auth and transactional email.',
+    'I care about motion: GSAP, Framer Motion, Three.js scenes and Remotion videos.',
+    'Background in Java & Android; now shipping web products end to end on Vercel.',
+  ]) assert.ok(plain.includes(phrase), `missing: ${phrase}`);
+});
+
+test('presents FoodFlow first among the projects', () => {
+  const projects = plain.slice(plain.indexOf('Featured projects'));
+  const order = ['FoodFlow', 'Korte', 'Homie', 'InmoLeads'].map((name) => projects.indexOf(name));
+  assert.ok(order.every((at) => at >= 0), 'a project is missing');
+  assert.equal(Math.min(...order), order[0], 'another project comes before FoodFlow');
+});
+
+test('keeps every link clickable', () => {
+  for (const url of [
+    'https://portfolio-nu-seven-62.vercel.app/',
+    'https://linkedin.com/in/adonys-pereda',
+    'https://instagram.com/imadonosky_',
+    'https://github.com/AdonysPe/FoodFlow',
+    'https://github.com/AdonysPe/Homie',
+  ]) assert.ok(readme.includes(`href="${url}"`) || readme.includes(`](${url})`), `missing: ${url}`);
+});
+
+test('ships no placeholder text', () => {
+  assert.doesNotMatch(readme, /\[One line/);
+});
+
+test('shows only our own images, each with alt text and a dark and a light version', () => {
+  for (const src of images) {
+    const own = !/^https?:/.test(src) || src.startsWith('https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/');
+    assert.ok(own, `third-party image: ${src}`);
+    if (!/^https?:/.test(src)) assert.ok(existsSync(new URL(src, root)), `file not in the repo: ${src}`);
+  }
+  for (const [img] of readme.matchAll(/<img[^>]*>/g)) assert.match(img, /alt="[^"]+"/, `no alt text: ${img}`);
+  const pictures = readme.match(/<picture>[\s\S]*?<\/picture>/g) ?? [];
+  assert.equal(pictures.length, (readme.match(/<img/g) ?? []).length, 'every image needs a <picture>');
+  for (const p of pictures) assert.match(p, /prefers-color-scheme: dark/);
+});
+
+test('every image in the README is one we render', () => {
+  const cards = render();
+  for (const src of images) assert.ok(cards[src.split('/').pop()], `nobody renders ${src}`);
+});
+
+test('every card works inside a GitHub <img>', () => {
+  for (const [name, svg] of Object.entries(render())) {
+    assert.doesNotMatch(svg, /<script|<foreignObject|\son\w+=/i, `${name}: GitHub would drop this`);
+    assert.doesNotMatch(svg.replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, `${name}: loads something external`);
+    assert.match(svg, /@font-face[^}]*data:font\/woff2/, `${name}: font is not embedded`);
+    assert.match(svg, /prefers-reduced-motion/, `${name}: ignores reduced motion`);
+    assert.doesNotMatch(svg, /<animate/, `${name}: SMIL keeps moving with reduced motion on, use CSS`);
+    assert.ok(svg.length < 300_000, `${name}: ${svg.length} bytes`);
+    const open = [];
+    for (const [, close, tag, self] of svg.matchAll(/<(\/?)([\w:]+)(?:"[^"]*"|[^">])*?(\/?)>/g)) {
+      if (close) assert.equal(open.pop(), tag, `${name}: broken XML near </${tag}>`);
+      else if (!self) open.push(tag);
+    }
+    assert.deepEqual(open, [], `${name}: unclosed tags`);
+  }
+});
+
+test('the name combines the weight wave with the moving light', () => {
+  for (const theme of ['dark', 'light']) {
+    const svg = render()[`name-${theme}.svg`];
+    assert.ok(svg, `name-${theme}.svg is not rendered`);
+    assert.equal((svg.match(/<tspan[^>]*animation-delay[^>]*>[A-Za-z]<\/tspan>/g) ?? []).length, 12, 'each letter needs its own delay');
+    assert.match(svg, /@keyframes weight[^@]*font-weight/, 'no weight wave');
+    assert.match(svg, /@keyframes light/, 'no moving light');
+  }
+});
+
+test('the year card shows live figures, not fixed ones', () => {
+  assert.match(render()['year-dark.svg'], />688</);
+  const next = render({ total: 1234, year: 2027 })['year-dark.svg'];
+  assert.match(next, />1234</);
+  assert.match(next, /2027/);
+  assert.doesNotMatch(next, />688</);
+});
+
+test('the quote card rotates several tech quotes and reshuffles on each run', () => {
+  const quotes = (seed) => [...render({}, seed)['quote-dark.svg'].matchAll(/data-author="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(new Set(quotes(1)).size >= 4, 'needs at least 4 different quotes');
+  const runs = new Set([1, 2, 3, 4, 5, 6].map((s) => quotes(s).join()));
+  assert.ok(runs.size > 1, 'always the same quotes in the same order');
+});
