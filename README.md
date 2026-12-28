@@ -1,101 +1,64 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,100:16213e&height=170&section=header&text=Adonys%20Pereda&fontSize=46&fontColor=00F7FF&animation=fadeIn&fontAlignY=38&desc=Full-stack%20Software%20Developer&descAlignY=58&descSize=18&descColor=8892b0" width="100%"/>
-</p>
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3200&pause=900&color=00F7FF&center=true&vCenter=true&width=640&lines=I+build+SaaS+products+with+Next.js%2C+TypeScript+%26+PostgreSQL;Multi-tenant+apps%2C+auth+%26+transactional+;Motion+lover%3A+GSAP%2C+Framer+Motion+%26+Three.js" alt="typing intro" />
-
-[![Portfolio](https://img.shields.io/badge/portfolio-visit_%E2%86%92-007a80?style=flat&labelColor=1a1a2e)](https://portfolio-nu-seven-62.vercel.app/)
-<img src="https://img.shields.io/badge/status-open_to_work-2ea44f?style=flat&labelColor=1a1a2e" alt="open to work" />
-<img src="https://komarev.com/ghpvc/?username=AdonysPe&label=profile%20views&color=3d4450&style=flat" alt="profile views" />
-
-[![LinkedIn](https://img.shields.io/badge/-adonys--pereda-1a1a2e?style=flat&logo=linkedin&logoColor=00F7FF)](https://linkedin.com/in/adonys-pereda)
-[![Instagram](https://img.shields.io/badge/-imadonosky__-1a1a2e?style=flat&logo=instagram&logoColor=00F7FF)](https://instagram.com/imadonosky_)
-
-</div>
-
-## About me
-
-- ** Building [Korte](https://portfolio-nu-seven-62.vercel.app/)**, a booking & scheduling SaaS for barbershops on multi-tenant PostgreSQL.
-- Full-stack TypeScript: App Router, server actions, Prisma / Drizzle, auth and transactional email.
-- I care about motion: GSAP, Framer Motion, Three.js scenes and Remotion videos.
-- Background in Java & Android; now shipping web products end to end on Vercel.
-
-## Tech stack
-
-**Frontend**<br>
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,threejs,astro,js,html,css&theme=dark" /><br>
-<img src="https://img.shields.io/badge/Framer_Motion-0d1117?style=for-the-badge&logo=framer&logoColor=00F7FF" />
-<img src="https://img.shields.io/badge/GSAP-0d1117?style=for-the-badge&logo=greensock&logoColor=0AE448" />
-<img src="https://img.shields.io/badge/React_Three_Fiber-0d1117?style=for-the-badge&logo=threedotjs&logoColor=white" />
-
-**Backend & data**<br>
-<img src="https://skillicons.dev/icons?i=nodejs,postgres,prisma,sqlite,mysql&theme=dark" /><br>
-<img src="https://img.shields.io/badge/Drizzle-0d1117?style=for-the-badge&logo=drizzle&logoColor=C5F74F" />
-<img src="https://img.shields.io/badge/Zod-0d1117?style=for-the-badge&logo=zod&logoColor=3E67B1" />
-<img src="https://img.shields.io/badge/NextAuth_%2F_Better_Auth-0d1117?style=for-the-badge&logo=auth0&logoColor=white" />
-<img src="https://img.shields.io/badge/Resend-0d1117?style=for-the-badge&logo=resend&logoColor=white" />
-
-**Tooling**<br>
-<img src="https://skillicons.dev/icons?i=vercel,git,github,vitest,postman,gcp&theme=dark" /><br>
-<img src="https://img.shields.io/badge/Remotion-0d1117?style=for-the-badge&logo=remotion&logoColor=0B84F3" />
-
-**Also worked with**<br>
-<img src="https://skillicons.dev/icons?i=java,spring,kotlin,androidstudio,python&theme=dark" />
-
-## Featured projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="https://portfolio-nu-seven-62.vercel.app/">Korte</a></b> <sub>private</sub><br>
-      <sub>Booking & scheduling SaaS for barbershops. Multi-tenant PostgreSQL, auth, email reminders and analytics.</sub><br><br>
-      <code>Next.js</code> <code>Prisma</code> <code>PostgreSQL</code> <code>GSAP</code>
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/AdonysPe/FoodFlow">FoodFlow</a></b> <sub>public</sub><br>
-      <sub>Landing page for a restaurant-management SaaS, bilingual ES/EN.</sub><br><br>
-      <code>Next.js</code> <code>Tailwind v4</code> <code>Framer Motion</code> <code>i18n</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/AdonysPe/Homie">Homie</a></b> <sub>public</sub><br>
-      <sub>Landing + web app to publish a pet for adoption, with 3D and video.</sub><br><br>
-      <code>Next.js 16</code> <code>React 19</code> <code>R3F</code> <code>Remotion</code>
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="https://portfolio-nu-seven-62.vercel.app/">InmoLeads</a></b> <sub>private</sub><br>
-      <sub>[One line: what InmoLeads does]</sub><br><br>
-      <code>Next.js</code> <code>SQLite</code> <code>Framer Motion</code>
-    </td>
-  </tr>
-</table>
-
-## 2026 in code
-
-<sub>Public + private repositories · regenerated every 12 hours by a GitHub Action</sub>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/year.svg" alt="contributions this year" width="100%" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg"><img src="assets/name-light.svg" alt="Adonys Pereda, Full-stack Software Developer" width="100%"></picture>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/activity.svg" alt="activity graph" width="54%" />
-  <img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/languages.svg" alt="most used languages" width="42%" />
+<a href="https://portfolio-nu-seven-62.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><img src="assets/portfolio-light.svg" alt="Portfolio" height="46"></picture></a>
+<a href="https://linkedin.com/in/adonys-pereda"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-dark.svg"><img src="assets/linkedin-light.svg" alt="LinkedIn" height="46"></picture></a>
+<a href="https://instagram.com/imadonosky_"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/instagram-dark.svg"><img src="assets/instagram-light.svg" alt="Instagram" height="46"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg"><img src="assets/status-light.svg" alt="open to work" height="46"></picture>
 </p>
 
+<br><br><br>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/snake.svg" alt="contribution snake" width="100%" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/phrases-dark.svg"><img src="assets/phrases-light.svg" alt="I build SaaS products with Next.js, TypeScript &amp; PostgreSQL. Multi-tenant apps, auth &amp; transactional email. Motion lover: GSAP, Framer Motion &amp; Three.js" width="100%"></picture>
 </p>
 
-<div align="center">
-
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="dev quote" width="60%" />
-
-</div>
+<br><br><br>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:16213e,100:1a1a2e&height=100&section=footer" width="100%"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" alt="About me. Building Korte, a booking &amp; scheduling SaaS for barbershops on multi-tenant PostgreSQL. Full-stack TypeScript: App Router, server actions, Prisma / Drizzle, auth and transactional email. I care about motion: GSAP, Framer Motion, Three.js scenes and Remotion videos. Background in Java &amp; Android; now shipping web products end to end on Vercel." width="100%"></picture>
+</p>
+
+<br><br><br>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack. Frontend: Next.js, React, TypeScript, Tailwind, Three.js, Astro, JavaScript, HTML, CSS, Framer Motion, GSAP, React Three Fiber. Backend &amp; data: Node.js, PostgreSQL, Prisma, SQLite, MySQL, Drizzle, Zod, NextAuth / Better Auth, Resend. Tooling: Vercel, Git, GitHub, Vitest, Postman, Google Cloud, Remotion. Also worked with: Java, Spring, Kotlin, Android Studio, Python" width="100%"></picture>
+</p>
+
+<br><br><br>
+
+<p align="center">
+<a href="https://github.com/AdonysPe/FoodFlow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/foodflow-dark.svg"><img src="assets/foodflow-light.svg" alt="Featured projects. FoodFlow, public. Landing page for a restaurant-management SaaS, bilingual ES/EN. Next.js, Tailwind v4, Framer Motion, i18n" width="100%"></picture></a>
+</p>
+
+<br>
+
+<p align="center">
+<a href="https://portfolio-nu-seven-62.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/korte-dark.svg"><img src="assets/korte-light.svg" alt="Korte, private. Booking &amp; scheduling SaaS for barbershops. Multi-tenant PostgreSQL, auth, email reminders and analytics. Next.js, Prisma, PostgreSQL, GSAP" width="100%"></picture></a>
+</p>
+
+<br>
+
+<p align="center">
+<a href="https://github.com/AdonysPe/Homie"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/homie-dark.svg"><img src="assets/homie-light.svg" alt="Homie, public. Landing + web app to publish a pet for adoption, with 3D and video. Next.js 16, React 19, R3F, Remotion" width="100%"></picture></a>
+</p>
+
+<br>
+
+<p align="center">
+<a href="https://portfolio-nu-seven-62.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/inmoleads-dark.svg"><img src="assets/inmoleads-light.svg" alt="InmoLeads, private. Next.js, SQLite, Framer Motion" width="100%"></picture></a>
+</p>
+
+<br><br><br>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/year-dark.svg"><img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/year-light.svg" alt="This year in code: contributions, commits, longest streak, the last 31 days and most used languages" width="100%"></picture>
+</p>
+
+<br><br><br>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-dark.svg"><img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-light.svg" alt="A few quotes about technology, reshuffled every 12 hours" width="100%"></picture>
 </p>

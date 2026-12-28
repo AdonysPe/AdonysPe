@@ -121,3 +121,12 @@ test('the quote card rotates several tech quotes and reshuffles on each run', ()
   const runs = new Set([1, 2, 3, 4, 5, 6].map((s) => quotes(s).join()));
   assert.ok(runs.size > 1, 'always the same quotes in the same order');
 });
+
+test('no text is cut off at the bottom of its card', () => {
+  for (const [name, svg] of Object.entries({ ...render(), ...render({ total: 12345 }) })) {
+    const height = Number(svg.match(/<svg[^>]* height="(\d+)"/)[1]);
+    for (const [, y, size, words] of svg.matchAll(/<text x="[\d.]+" y="([\d.]+)" font-size="([\d.]+)"[^>]*>(.*?)<\/text>/g)) {
+      assert.ok(Number(y) + Number(size) * 0.25 <= height, `${name}: "${words.replace(/<[^>]+>/g, ' ').trim()}" is cut off`);
+    }
+  }
+});
