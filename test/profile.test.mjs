@@ -128,6 +128,46 @@ test('the quote card rotates several tech quotes and reshuffles on each run', ()
   assert.ok(runs.size > 1, 'always the same quotes in the same order');
 });
 
+// The two quote cards of one update, as [{ author, text }].
+const drawn = (update) => ['quote', 'quote2'].flatMap((card) => {
+  const svg = render({}, update)[`${card}-dark.svg`];
+  assert.ok(svg, `${card}-dark.svg is not rendered`);
+  return [...svg.matchAll(/data-author="([^"]+)"[^>]*>(.*?)<\/g>/g)].map(([, author, body]) => ({
+    author, text: [...body.matchAll(/<text[^>]*>(.*?)<\/text>/g)].slice(0, -1).map((m) => m[1]).join(' '),
+  }));
+});
+
+test('there are many quotes, and plenty of long ones', () => {
+  const all = new Map(Array.from({ length: 60 }, (_, i) => drawn(i)).flat().map((q) => [q.text, q.author]));
+  assert.ok(all.size >= 45, `only ${all.size} quotes ever come up`);
+  assert.ok([...all.keys()].filter((t) => t.length > 100).length >= 15, 'too few long quotes');
+  assert.ok([...all.keys()].some((t) => t.length > 200), 'no really long quote');
+});
+
+test('every update brings twelve quotes, none of them in the previous one', () => {
+  let last = [];
+  for (let update = 0; update < 60; update++) {
+    const now = drawn(update).map((q) => q.text);
+    assert.equal(new Set(now).size, 12, `update ${update} repeats a quote or shows too few`);
+    assert.deepEqual(now.filter((t) => last.includes(t)), [], `update ${update} repeats quotes from the one before`);
+    last = now;
+  }
+});
+
+test('no quote runs off the sides of its card', () => {
+  for (let update = 0; update < 20; update++) {
+    for (const card of ['quote', 'quote2']) {
+      const svg = render({}, update)[`${card}-dark.svg`];
+      assert.ok(svg, `${card}-dark.svg is not rendered`);
+      const width = Number(svg.match(/<svg[^>]* width="(\d+)"/)[1]);
+      for (const [, y, size, row] of svg.matchAll(/<text x="[\d.]+" y="([\d.-]+)" font-size="([\d.]+)"[^>]*>(.*?)<\/text>/g)) {
+        assert.ok(row.length * size * 0.5 <= width, `too wide: ${row}`);
+        assert.ok(y - size * 0.8 >= 0, `cut off at the top: ${row}`);
+      }
+    }
+  }
+});
+
 test('no text is cut off at the bottom of its card', () => {
   for (const [name, svg] of Object.entries({ ...render(), ...render({ total: 12345 }) })) {
     const height = Number(svg.match(/<svg[^>]* height="(\d+)"/)[1]);

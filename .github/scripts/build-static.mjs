@@ -21,7 +21,7 @@ async function fetchFonts() {
   }
   // Language names and figures are not known in advance, so the year card gets all of ASCII.
   wording.year = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
-  wording.quote = QUOTES.map((q) => q.rows.join('') + q.author).join('') + '\u201c\u201d ';
+  wording.quote = QUOTES.map((q) => q.text + q.author).join('') + '\u201c\u201d ';
 
   await mkdir(FONTS, { recursive: true });
   for (const [card, words] of Object.entries(wording)) {

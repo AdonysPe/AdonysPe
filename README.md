@@ -30,5 +30,6 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-dark.svg"><img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-light.svg" alt="A few quotes about technology, reshuffled every 12 hours" width="480"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-dark.svg"><img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote-light.svg" alt="Quotes about technology that take turns, with new ones every three hours" width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote2-dark.svg"><img src="https://raw.githubusercontent.com/AdonysPe/AdonysPe/output/quote2-light.svg" alt="More quotes about technology" width="400"></picture>
 </p>

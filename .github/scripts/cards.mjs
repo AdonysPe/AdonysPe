@@ -211,7 +211,7 @@ function yearCard(theme, stats) {
   });
 }
 
-// Small seeded shuffle: the same run always draws the same card, the next run another one.
+// Small seeded shuffle: the same seed always gives the same order.
 function pick(list, n, seed) {
   const left = [...list];
   let s = seed >>> 0;
@@ -221,20 +221,41 @@ function pick(list, n, seed) {
   });
 }
 
-function quote(theme, seed) {
+// Breaks a quote into rows of similar length: as few rows as fit, then the narrowest that still do.
+function wrap(words, limit) {
+  const fill = (max) => words.split(' ').reduce((rows, word) => {
+    const last = rows.at(-1);
+    if (last && last.length + 1 + word.length <= max) rows[rows.length - 1] = `${last} ${word}`;
+    else rows.push(word);
+    return rows;
+  }, []);
+  let rows = fill(limit);
+  for (let max = limit - 1; fill(max).length === rows.length && fill(max).every((r) => r.length <= max); max--) rows = fill(max);
+  return rows;
+}
+
+const PER_CARD = 6; // quotes that take turns on each of the two cards
+const SECONDS = 12; // on screen each, enough to read the longest
+const ORDER = pick(QUOTES, QUOTES.length, 7);
+
+// Update after update walks through the whole shuffled list, so nothing comes back until the rest has been shown.
+function quote(theme, update, slot) {
   const t = THEMES[theme];
-  const chosen = pick(QUOTES, 5, seed);
-  const cycle = chosen.length * 9;
-  const share = 100 / chosen.length;
-  const body = chosen.map(({ rows, author }, i) => {
-    const y = 68 - rows.length * 14.5;
-    const quoted = rows.map((r, k) => (k ? '' : '\u201c') + r + (k === rows.length - 1 ? '\u201d' : ''));
-    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${i * 9}s"${i ? ' opacity="0"' : ''}>${lines(FULL / 2, y, 24, 29, 700, t.ink, quoted)}${text(FULL / 2, y + rows.length * 29 - 4, 13, 400, t.sub, esc(author))}</g>`;
+  const height = 170;
+  const chosen = Array.from({ length: PER_CARD }, (_, i) => ORDER[(update * PER_CARD * 2 + slot * PER_CARD + i) % ORDER.length]);
+  const share = 100 / PER_CARD;
+  const body = chosen.map(({ text: words, author }, i) => {
+    const [size, leading, limit] = words.length <= 60 ? [24, 30, 28] : words.length <= 120 ? [20, 26, 37] : [17, 22, 46];
+    const rows = wrap(`\u201c${words}\u201d`, limit);
+    const top = (height - rows.length * leading - 20) / 2;
+    const delay = i * SECONDS - slot * (SECONDS / 2); // the two cards change by turns
+    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${delay}s"${i ? ' opacity="0"' : ''}>${lines(HALF / 2, top + size, size, leading, 600, t.ink, rows)}${text(HALF / 2, top + rows.length * leading + 16, 13, 400, t.sub, esc(author))}</g>`;
   }).join('');
-  return card('quote', theme, 114, body, {
-    label: chosen.map((q) => `${q.rows.join(' ')} ${q.author}`).join('. '),
-    css: `.quote{animation:quote ${cycle}s cubic-bezier(.3,0,.2,1) infinite backwards}
-@keyframes quote{0%{opacity:0;transform:translateY(12px)}${(share * 0.09).toFixed(2)}%,${(share * 0.9).toFixed(2)}%{opacity:1;transform:none}${share}%,100%{opacity:0;transform:translateY(-12px)}}`,
+  return card('quote', theme, height, body, {
+    width: HALF,
+    label: chosen.map((q) => `${q.text} ${q.author}`).join('. '),
+    css: `.quote{animation:quote ${PER_CARD * SECONDS}s cubic-bezier(.3,0,.2,1) infinite backwards}
+@keyframes quote{0%{opacity:0;transform:translateY(12px)}${(share * 0.07).toFixed(2)}%,${(share * 0.93).toFixed(2)}%{opacity:1;transform:none}${share.toFixed(2)}%,100%{opacity:0;transform:translateY(-12px)}}`,
   });
 }
 
@@ -252,13 +273,14 @@ export function renderStatic() {
   return out;
 }
 
-/** Cards the Action redraws on every run. */
+/** Cards the Action redraws on every run. `seed` counts the updates and decides which quotes are next. */
 export function renderLive({ stats, seed }) {
   const out = {};
   for (const theme of Object.keys(THEMES)) {
     maskId = 0;
     out[`year-${theme}.svg`] = yearCard(theme, stats);
-    out[`quote-${theme}.svg`] = quote(theme, seed);
+    out[`quote-${theme}.svg`] = quote(theme, seed, 0);
+    out[`quote2-${theme}.svg`] = quote(theme, seed, 1);
   }
   return out;
 }
