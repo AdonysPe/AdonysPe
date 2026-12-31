@@ -128,13 +128,22 @@ test('the quote card rotates several tech quotes and reshuffles on each run', ()
   assert.ok(runs.size > 1, 'always the same quotes in the same order');
 });
 
-// The two quote cards of one update, as [{ author, text }].
-const drawn = (update) => ['quote', 'quote2'].flatMap((card) => {
-  const svg = render({}, update)[`${card}-dark.svg`];
-  assert.ok(svg, `${card}-dark.svg is not rendered`);
-  return [...svg.matchAll(/data-author="([^"]+)"[^>]*>(.*?)<\/g>/g)].map(([, author, body]) => ({
+// The quotes of one update, as [{ author, text }].
+const drawn = (update) => [...render({}, update)['quote-dark.svg'].matchAll(/data-author="([^"]+)"[^>]*>(.*?)<\/g>/g)]
+  .map(([, author, body]) => ({
     author, text: [...body.matchAll(/<text[^>]*>(.*?)<\/text>/g)].slice(0, -1).map((m) => m[1]).join(' '),
   }));
+
+test('shows a single quote at a time, taking turns', () => {
+  assert.equal((readme.match(/<img src="[^"]*\/quote[^"]*"/g) ?? []).length, 1, 'the README shows more than one quote card');
+  const cards = render();
+  assert.deepEqual(Object.keys(cards).filter((f) => f.startsWith('quote')).sort(), ['quote-dark.svg', 'quote-light.svg']);
+  const svg = cards['quote-dark.svg'];
+  const cycle = Number(svg.match(/animation:quote (\d+)s/)[1]);
+  const gone = Number(svg.match(/([\d.]+)%,100%\{opacity:0/)[1]);
+  const starts = [...svg.matchAll(/class="quote"[^>]*animation-delay:([\d.-]+)s/g)].map((m) => Number(m[1]));
+  assert.deepEqual(starts, starts.map((_, i) => (i * cycle) / starts.length), 'the turns are uneven');
+  assert.ok((gone / 100) * cycle <= cycle / starts.length + 0.01, 'a quote is still there when the next one arrives');
 });
 
 test('there are many quotes, and plenty of long ones', () => {
@@ -156,14 +165,11 @@ test('every update brings twelve quotes, none of them in the previous one', () =
 
 test('no quote runs off the sides of its card', () => {
   for (let update = 0; update < 20; update++) {
-    for (const card of ['quote', 'quote2']) {
-      const svg = render({}, update)[`${card}-dark.svg`];
-      assert.ok(svg, `${card}-dark.svg is not rendered`);
-      const width = Number(svg.match(/<svg[^>]* width="(\d+)"/)[1]);
-      for (const [, y, size, row] of svg.matchAll(/<text x="[\d.]+" y="([\d.-]+)" font-size="([\d.]+)"[^>]*>(.*?)<\/text>/g)) {
-        assert.ok(row.length * size * 0.5 <= width, `too wide: ${row}`);
-        assert.ok(y - size * 0.8 >= 0, `cut off at the top: ${row}`);
-      }
+    const svg = render({}, update)['quote-dark.svg'];
+    const width = Number(svg.match(/<svg[^>]* width="(\d+)"/)[1]);
+    for (const [, y, size, row] of svg.matchAll(/<text x="[\d.]+" y="([\d.-]+)" font-size="([\d.]+)"[^>]*>(.*?)<\/text>/g)) {
+      assert.ok(row.length * size * 0.5 <= width, `too wide: ${row}`);
+      assert.ok(y - size * 0.8 >= 0, `cut off at the top: ${row}`);
     }
   }
 });

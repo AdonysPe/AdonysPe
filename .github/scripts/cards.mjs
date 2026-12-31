@@ -234,22 +234,21 @@ function wrap(words, limit) {
   return rows;
 }
 
-const PER_CARD = 6; // quotes that take turns on each of the two cards
+const PER_CARD = 12; // quotes that take turns on the card, one at a time
 const SECONDS = 12; // on screen each, enough to read the longest
 const ORDER = pick(QUOTES, QUOTES.length, 7);
 
 // Update after update walks through the whole shuffled list, so nothing comes back until the rest has been shown.
-function quote(theme, update, slot) {
+function quote(theme, update) {
   const t = THEMES[theme];
   const height = 170;
-  const chosen = Array.from({ length: PER_CARD }, (_, i) => ORDER[(update * PER_CARD * 2 + slot * PER_CARD + i) % ORDER.length]);
+  const chosen = Array.from({ length: PER_CARD }, (_, i) => ORDER[(update * PER_CARD + i) % ORDER.length]);
   const share = 100 / PER_CARD;
   const body = chosen.map(({ text: words, author }, i) => {
     const [size, leading, limit] = words.length <= 60 ? [24, 30, 28] : words.length <= 120 ? [20, 26, 37] : [17, 22, 46];
     const rows = wrap(`\u201c${words}\u201d`, limit);
     const top = (height - rows.length * leading - 20) / 2;
-    const delay = i * SECONDS - slot * (SECONDS / 2); // the two cards change by turns
-    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${delay}s"${i ? ' opacity="0"' : ''}>${lines(HALF / 2, top + size, size, leading, 600, t.ink, rows)}${text(HALF / 2, top + rows.length * leading + 16, 13, 400, t.sub, esc(author))}</g>`;
+    return `<g class="quote" data-author="${esc(author)}" style="animation-delay:${i * SECONDS}s"${i ? ' opacity="0"' : ''}>${lines(HALF / 2, top + size, size, leading, 600, t.ink, rows)}${text(HALF / 2, top + rows.length * leading + 16, 13, 400, t.sub, esc(author))}</g>`;
   }).join('');
   return card('quote', theme, height, body, {
     width: HALF,
@@ -279,8 +278,7 @@ export function renderLive({ stats, seed }) {
   for (const theme of Object.keys(THEMES)) {
     maskId = 0;
     out[`year-${theme}.svg`] = yearCard(theme, stats);
-    out[`quote-${theme}.svg`] = quote(theme, seed, 0);
-    out[`quote2-${theme}.svg`] = quote(theme, seed, 1);
+    out[`quote-${theme}.svg`] = quote(theme, seed);
   }
   return out;
 }

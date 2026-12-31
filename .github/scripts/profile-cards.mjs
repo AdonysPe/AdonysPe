@@ -1,6 +1,6 @@
 // Redraws the README cards that depend on live data, counting private repos too:
 //   dist/year-{dark,light}.svg   -> this year's figures, the last 31 days and the most used languages
-//   dist/quote{,2}-{dark,light}.svg -> twelve tech quotes, other ones every three hours
+//   dist/quote-{dark,light}.svg  -> twelve tech quotes that take turns, other ones every three hours
 // The drawing lives in cards.mjs. Needs GH_TOKEN = a classic PAT with `repo` + `read:user` scopes.
 
 import { mkdir, writeFile } from 'node:fs/promises';
